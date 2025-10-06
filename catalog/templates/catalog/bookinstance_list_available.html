@@ -1,0 +1,44 @@
+{% extends "catalog/base.html" %}
+
+{% block content %}
+  {% if perms.catalog.edit_bookinstance %}
+    <div class="container mt-4">
+      <h1>All Available Books</h1>
+
+      {% if bookinstance_list %}
+        <table class="table table-bordered align-middle mt-3">
+          <thead class="table-dark">
+            <tr>
+              <th>Book Title</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for bookinst in bookinstance_list %}
+              <tr class="table-secondary">
+                <td>
+                  <a href="{% url 'book_detail' bookinst.book.pk %}">
+                    {{ bookinst.book.title }}
+                  </a>
+                </td>
+                <td>
+                  <a href="{% url 'loan_book_librarian' bookinst.id %}"
+                     class="btn btn-primary btn-sm">
+                    Loan
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="text-muted mt-3">There are no books available.</p>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="container mt-4">
+      <p class="text-danger">You do not have authorization to view this feature.</p>
+      <a href="{% url 'index' %}" class="btn btn-secondary btn-sm">Back to Home</a>
+    </div>
+  {% endif %}
+{% endblock %}
